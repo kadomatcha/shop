@@ -1,0 +1,108 @@
+/* style.css */
+
+/* Reset & Basic Base */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Background Grid Pattern */
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(#0000001a 1px, transparent 1px), linear-gradient(90deg, #0000001a 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(circle at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,1) 20%, transparent 80%);
+}
+
+.dark .bg-grid {
+    filter: invert(1);
+    opacity: 0.2;
+}
+
+/* SPLASH SCREEN (Loading Screen Mantep) */
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.dark .splash-screen {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+/* Animasi Slide ke Atas pas loading kelar */
+.splash-screen.slide-up {
+    transform: translateY(-100%);
+}
+
+/* Bar Loading ala Hacker */
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: #e5e5e5;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.dark .loading-bar {
+    background: #333;
+}
+
+.progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #000;
+    width: 0%;
+    animation: fillBar 1.5s ease-in-out forwards;
+}
+
+.dark .progress {
+    background: #fff;
+}
+
+@keyframes fillBar {
+    0% { width: 0%; }
+    50% { width: 60%; }
+    100% { width: 100%; }
+}
+
+/* Product Cards */
+.product-card {
+    border: 2px solid #000;
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dark .product-card {
+    background: #121212;
+    border-color: #404040;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+.dark .product-card:hover {
+    box-shadow: 6px 6px 0px #404040;
+}
+
+/* Custom Modal Animation */
+#order-modal.modal-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#order-modal.modal-active .modal-content {
+    transform: scale(1);
+}
